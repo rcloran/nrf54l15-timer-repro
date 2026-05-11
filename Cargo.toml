@@ -1,0 +1,31 @@
+[package]
+name = "nrf54l15-timer-repro"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "nrf54l15-timer-repro"
+test = false
+bench = false
+
+[dependencies]
+cortex-m = { version = "0.7.7", features = ["inline-asm", "critical-section-single-core"] }
+cortex-m-rt = { version = "0.7.5" }
+defmt = { version = "1.0.1" }
+defmt-rtt = { version = "1.1.0", features = ["disable-blocking-mode"] }
+embassy-executor = { version = "0.10.0", features = ["platform-cortex-m", "executor-thread", "executor-interrupt"] }
+embassy-futures = { version = "0.1.2" }
+embassy-nrf = { version = "0.10.0", features = ["nrf54l15-app-s", "time", "time-driver-grtc"] }
+embassy-sync = { version = "0.8.0" }
+embassy-time = { version = "0.5.1", features = ["defmt"] }
+heapless = { version = "0.9.2" }
+panic-probe = { version = "1.0.0", features = ["print-defmt"] }
+static_cell = { version = "2.1.1" }
+
+[patch.crates-io]
+embassy-executor = { git = "https://github.com/embassy-rs/embassy.git", rev="82e83a4bdd269ffb643a200da46f1f415e6548db" }
+embassy-nrf = { git = "https://github.com/embassy-rs/embassy.git", rev="82e83a4bdd269ffb643a200da46f1f415e6548db" }
+embassy-futures = { git = "https://github.com/embassy-rs/embassy.git", rev="82e83a4bdd269ffb643a200da46f1f415e6548db" }
+embassy-time = { git = "https://github.com/embassy-rs/embassy.git", rev="82e83a4bdd269ffb643a200da46f1f415e6548db" }
+embassy-time-driver = { git = "https://github.com/embassy-rs/embassy.git", rev="82e83a4bdd269ffb643a200da46f1f415e6548db" }
+embassy-embedded-hal = { git = "https://github.com/embassy-rs/embassy.git", rev="82e83a4bdd269ffb643a200da46f1f415e6548db" }
